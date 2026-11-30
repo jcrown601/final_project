@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Environment and secrets
+.env
+
+# Build output
+dist/
+build/
+Library/
+Temp/
+
+# Logs and OS junk
+*.log
+Thumbs.db
+desktop.ini

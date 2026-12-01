@@ -51,6 +51,8 @@
   <ItemGroup>
     <Compile Include="Assets\FPSController.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
+    <Compile Include="Assets\Tokens.cs" />
+    <Compile Include="Assets\EventTrigger.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

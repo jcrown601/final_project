@@ -9,6 +9,7 @@ dist/
 build/
 Library/
 Temp/
+Build/
 
 # Logs and OS junk
 *.log

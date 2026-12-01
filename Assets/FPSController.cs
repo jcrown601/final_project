@@ -16,10 +16,14 @@ public class PlayerController : MonoBehaviour
     private float turnSmoothVelocity;
     private float cameraYaw;
     private float cameraPitch;
+    public float jumpHeight = 2f;
+    public AudioClip clip;
+    private AudioSource audioSource;
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
+        audioSource = GetComponent<AudioSource>();
 
         if (cameraTransform == null && Camera.main != null)
         {
@@ -71,6 +75,12 @@ public class PlayerController : MonoBehaviour
         camRight.y = 0f;
         camForward.Normalize();
         camRight.Normalize();
+
+        if (controller.isGrounded && Input.GetButtonDown("Jump"))
+        {
+            verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+            audioSource.PlayOneShot(clip);
+        }
 
         Vector3 move = (camForward * vertical + camRight * horizontal).normalized;
         if (move.magnitude > 1f)

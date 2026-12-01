@@ -25,13 +25,17 @@ public class EventTrigger : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
+        if (hasPlayed) return;
         if (other.CompareTag("Player"))
         {
-            Debug.Log("Enter Player collider");
-            tokenTrigger.material.color = Color.yellow;
-            audioSource.PlayOneShot(clip);
-            hasPlayed = true;
-            scoreDisplay.AddPoints(1);
+            if (hasPlayed==false)
+            {
+                Debug.Log("Enter Player collider");
+                tokenTrigger.material.color = Color.yellow;
+                audioSource.PlayOneShot(clip);
+                hasPlayed = true;
+                scoreDisplay.AddPoints(1);
+            }
         }
     }
     void OnTriggerExit(Collider other)
@@ -40,6 +44,7 @@ public class EventTrigger : MonoBehaviour
         {
             Debug.Log("Exit Player Trigger");
             tokenTrigger.material.color = Color.white;
+            hasPlayed=false;
         }
     }
 }

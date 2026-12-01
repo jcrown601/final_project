@@ -6,6 +6,7 @@ public class EventTrigger : MonoBehaviour
     public string playerTag = "Player";
     public bool playOnce = true;
 
+    [SerializeField] public ScoreManager scoreDisplay;
     private AudioSource audioSource;
     private bool hasPlayed;
 
@@ -30,6 +31,7 @@ public class EventTrigger : MonoBehaviour
             tokenTrigger.material.color = Color.yellow;
             audioSource.PlayOneShot(clip);
             hasPlayed = true;
+            scoreDisplay.AddPoints(1);
         }
     }
     void OnTriggerExit(Collider other)

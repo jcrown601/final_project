@@ -8,10 +8,7 @@ Controls
 	esc = closes application	
 
 Objective:
-	Run over red token to scores.
+	Run over coins to score
+        Navigate the environment to discover coins
+        Use the mouse to change camera direction and player movement
 
-GIT instructions:
-
-> git add .
-> git commit -m "Insert text"
-> git push -u origin main
